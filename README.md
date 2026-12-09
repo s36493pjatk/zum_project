@@ -157,7 +157,8 @@ Wyniki na validation:
 | DummyClassifier (most_frequent) | 2 | macro-F1: 0.0273 | accuracy: 0.1581; weighted-F1: 0.0432 | 0.0111 s; CPU, Darwin arm64 | Zawsze przewiduje Fridge Freezers |
 | TF-IDF + Logistic Regression | 2 | macro-F1: 0.9627 | accuracy: 0.9623; weighted-F1: 0.9623 | 1.1664 s; CPU, Darwin arm64 | TF-IDF 1–2 gramy, 131 błędów na validation |
 | MiniLM + Logistic Regression | 3 | macro-F1: 0.9695 | accuracy: 0.9695; weighted-F1: 0.9695 | CPU, Darwin arm64; embeddingi train: 18.35 s, validation: 2.21 s; trening LR: 0.47 s | Zamrożony encoder, 106 błędów na validation |
-| Rozszerzenie | 4 | | | | |
+| TF-IDF + MiniLM + Logistic Regression | 4 | macro-F1: 0.9794 | accuracy: 0.9790; weighted-F1: 0.9790 | CPU, Darwin arm64; trening i przygotowanie: 25.22 s; validation: 2.40 s; RAM: 1075.66 MB; rozmiar modelu: 89.72 MiB | Połączenie dwóch reprezentacji tekstu, 73 błędy na validation |
+
 
 **Model pretrained:** Wykorzystano `sentence-transformers/all-MiniLM-L6-v2` (rewizja `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`). Jest to encoder Transformer z 6 warstwami, zbudowany na bazie wcześniej trenowanego MiniLM. Do uczenia reprezentacji zdań zastosowano metodę kontrastową na ponad miliardzie par tekstów, m.in. z Reddit i S2ORC.
 Model tworzy embeddingi o 384 wymiarach za pomocą mean pooling. W eksperymencie embeddingi są normalizowane, encoder pozostaje zamrożony, a Logistic Regression jest trenowana wyłącznie na train.
@@ -173,6 +174,13 @@ Licencja wag: Apache 2.0. Limit wejścia: 256 tokenów. Żaden tytuł z train an
 TF-IDF i Logistic Regression zostaną dopasowane wyłącznie na train. Encoder MiniLM pozostanie zamrożony. Nie będą strojone hiperparametry ani wagi poszczególnych reprezentacji.
 **Kryterium sukcesu:** Hipoteza zostanie uznana za potwierdzoną, jeśli rozszerzenie osiągnie na validation macro-F1 wyższy niż MiniLM (0.969459). Za bardziej znaczącą poprawę uznana zostanie różnica wynosząca co najmniej 0.0020 macro-F1. Dodatkowo porównane zostaną accuracy, weighted-F1 oraz koszt obliczeniowy.
 Wykorzystany zostanie dotychczasowy podział train i validation. Final test pozostanie nieużywany.
+
+### Wynik rozszerzenia (Zadanie 4)
+
+Połączenie TF-IDF i MiniLM uzyskało macro-F1 = 0.97938, czyli wyższy wynik niż MiniLM (0.96946) i TF-IDF (0.96270). Poprawa względem MiniLM wyniosła 0.00992 i przekroczyła wcześniej ustalony próg 0.0020. Hipoteza została potwierdzona na validation.
+Rozszerzenie popełniło 73 błędy, w porównaniu do 106 błędów MiniLM i 131 błędów TF-IDF. W 43 przypadkach poprawiło predykcję MiniLM, ale w 10 przypadkach było od niego gorsze. Konkretne przykłady opisano w notebooku `04_extension.ipynb`.
+Połączenie reprezentacji zwiększyło zużycie RAM i rozmiar modelu. Koszty są orientacyjne, ponieważ pomiary wykonano w różnych warunkach.
+Wynik nie dowodzi, że poprawa utrzyma się na nowych danych, przy innym podziale lub po ponownym treningu. Final test nie został wykorzystany.
 
 
 Wynik na final test, wyłącznie dla finalnego systemu i dopiero po utworzeniu tagu `final-freeze`:
@@ -200,6 +208,8 @@ Zadanie 2: Notebook notebooks/02_baseline.ipynb korzysta z podziału przygotowan
 
 Zadanie 3: Notebook `notebooks/03_pretrained.ipynb` wykorzystuje zamrożony model MiniLM i klasyfikator Logistic Regression. Korzysta z tych samych splitów co poprzednie eksperymenty. Wyniki porównania zapisuje w `results/validation/`.
 
+Zadanie 4: Notebook `notebooks/04_extension.ipynb` łączy reprezentacje TF-IDF i MiniLM oraz trenuje Logistic Regression. Korzysta z tych samych splitów i zapisanych wyników poprzednich eksperymentów. Wymaga lokalnego archiwum danych UCI. Wyniki zapisuje w `results/validation/`. Final test nie jest używany.
+
 ## Ograniczenia
 
 Zbiór zawiera wyłącznie 10 kategorii produktów z platformy PriceRunner. Tytuły zostały wcześniej przetworzone przez autorów zbioru (m.in. zamiana liter na małe i usunięcie części interpunkcji).
@@ -213,6 +223,8 @@ Dwa identyczne tytuły mają różne etykiety kategorii. W danych występują te
 | 2026-11-04 | 1 | Audyt danych, przygotowanie podziału grupowego i dodatkowa kontrola podobnych tytułów. |
 | 2026-11-12 | 2 | Uruchomiono DummyClassifier i TF-IDF + Logistic Regression, zapisano metryki na validation oraz przeanalizowano błędy. |
 | 2026-11-12 | 3 | Porównano MiniLM + Logistic Regression z baseline TF-IDF, zapisano wyniki i przeanalizowano różnice w predykcjach. |
+| 2026-12-09 | 4 | Połączono TF-IDF i embeddingi MiniLM, porównano trzy podejścia na validation oraz przeanalizowano błędy i koszt obliczeniowy. |
+
 
 ## Licencja projektu
 
