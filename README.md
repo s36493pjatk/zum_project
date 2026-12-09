@@ -177,7 +177,7 @@ Licencja wag: Apache 2.0. Limit wejścia: 256 tokenów. Żaden tytuł z train an
 
 **Wynik:** Połączenie TF-IDF i MiniLM uzyskało macro-F1 = 0.97938, czyli więcej niż MiniLM (0.96946) i TF-IDF (0.96270). Poprawa względem MiniLM wyniosła 0.00992 i przekroczyła wcześniej ustalony próg 0.0020. Hipoteza została potwierdzona na validation.  
 **Analiza błędów:** Rozszerzenie popełniło 73 błędy, MiniLM 106, a TF-IDF 131. W 43 przypadkach poprawiło predykcję MiniLM, ale w 10 przypadkach było od niego gorsze. Konkretne przykłady opisano w notebooku `04_extension.ipynb`.  
-**Koszt i ograniczenia:** Połączenie reprezentacji zwiększyło zużycie RAM i rozmiar modelu. Pomiary kosztów są orientacyjne ze względu na różne warunki uruchomienia. Wynik nie dowodzi, że poprawa utrzyma się na nowych danych, przy innym podziale lub ponownym treningu. Final test nie został wykorzystany.
+**Koszt i ograniczenia:** Połączenie reprezentacji zwiększyło zużycie RAM i rozmiar modelu. Pomiary kosztów są orientacyjne ze względu na różne warunki uruchomienia. Wynik nie dowodzi, że poprawa utrzyma się na nowych danych, przy innym podziale lub ponownym treningu.
 
 
 Wynik na final test, wyłącznie dla finalnego systemu i dopiero po utworzeniu tagu `final-freeze`:
