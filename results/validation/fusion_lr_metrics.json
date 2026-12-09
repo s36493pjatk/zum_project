@@ -1,0 +1,77 @@
+{
+  "model": "TF-IDF + MiniLM + Logistic Regression",
+  "extension": "Połączenie dwóch reprezentacji tekstu (TF-IDF i MiniLM)",
+  "split": "validation",
+  "seed": 42,
+  "miniLM_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "miniLM_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "miniLM_frozen": true,
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "token_pattern": "(?u)\\b\\w+\\b"
+  },
+  "classifier": {
+    "type": "LogisticRegression",
+    "C": 1.0,
+    "max_iter": 1000,
+    "random_state": 42
+  },
+  "metrics": {
+    "macro_f1": 0.9793782805895116,
+    "accuracy": 0.9790169588962345,
+    "weighted_f1": 0.9789868561577576
+  },
+  "reference_metrics": {
+    "tfidf": {
+      "macro_f1": 0.9626969147204905,
+      "accuracy": 0.962345501580914,
+      "weighted_f1": 0.9622702952067648
+    },
+    "minilm": {
+      "macro_f1": 0.9694594940282248,
+      "accuracy": 0.9695314745616557,
+      "weighted_f1": 0.9695224333574254
+    }
+  },
+  "delta_macro_f1_vs_minilm": 0.009918786561286752,
+  "hypothesis_confirmed": true,
+  "meaningful_gain_threshold": 0.002,
+  "meaningful_gain_reached": true,
+  "number_train": 28338,
+  "number_validation": 3479,
+  "tfidf_features": 31267,
+  "embedding_dimensions": 384,
+  "times": {
+    "tfidf_fit_seconds": 0.167,
+    "tfidf_validation_seconds": 0.017,
+    "minilm_load_seconds": 1.395,
+    "embedding_train_seconds": 19.712,
+    "embedding_validation_seconds": 2.379,
+    "classifier_fit_seconds": 3.95,
+    "prediction_seconds": 0.006
+  },
+  "baseline_new_measurement": {
+    "fit_seconds": 1.288546124997083,
+    "prediction_seconds": 0.01786808401811868,
+    "peak_process_ram_mb": 288.671875,
+    "saved_model_bytes": 2445831
+  },
+  "peak_process_ram_mb": 1075.66,
+  "saved_system_sizes_bytes": {
+    "baseline_tfidf": 2445831,
+    "pretrained_minilm": 91619339,
+    "extension_fusion": 94078626
+  },
+  "cost_note": "RAM TF-IDF zmierzono w osobnym procesie, RAM MiniLM pochodzi z wcześniejszego eksperymentu, a RAM rozszerzenia z bieżącego notebooka. Wartości są orientacyjne. Rozmiary modeli zmierzono na podstawie plików tymczasowych, uwzględniając również wagi encodera MiniLM.",
+  "hardware": "cpu, Darwin arm64",
+  "python": "3.14.2",
+  "numpy": "2.4.0",
+  "pandas": "2.3.3",
+  "scikit_learn": "1.8.0",
+  "torch": "2.15.0",
+  "sentence_transformers": "6.3.0"
+}

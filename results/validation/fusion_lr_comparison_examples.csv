@@ -1,0 +1,15 @@
+przypadek,id,title,true_label,tfidf_pred,minilm_pred,fusion_pred
+"Rozszerzenie poprawne, MiniLM błędne",1396,alcatel 5099d 2balwe2 15 24 cm 6 zoll 3v,Mobile Phones,Mobile Phones,TVs,Mobile Phones
+"Rozszerzenie poprawne, MiniLM błędne",1836,cubot r11 5 5 zoll hd 18 9 verh ltnis,Mobile Phones,Mobile Phones,Fridges,Mobile Phones
+"Rozszerzenie poprawne, MiniLM błędne",3025,wize ok3 psp3468duo black,Mobile Phones,Mobile Phones,Fridges,Mobile Phones
+"MiniLM poprawne, rozszerzenie błędne",2211,dual core mt6572a w 10.16 cm 4 800 x 480 1gb ddr3 4gb 2mpx/5m,Mobile Phones,Mobile Phones,Mobile Phones,CPUs
+"MiniLM poprawne, rozszerzenie błędne",36272,siemens gs36nbw30g,Freezers,Dishwashers,Freezers,Dishwashers
+"MiniLM poprawne, rozszerzenie błędne",37764,beko ccfm1552w,Fridge Freezers,Washing Machines,Fridge Freezers,Fridges
+"TF-IDF poprawne, MiniLM błędne, rozszerzenie poprawne",1396,alcatel 5099d 2balwe2 15 24 cm 6 zoll 3v,Mobile Phones,Mobile Phones,TVs,Mobile Phones
+"TF-IDF poprawne, MiniLM błędne, rozszerzenie poprawne",1836,cubot r11 5 5 zoll hd 18 9 verh ltnis,Mobile Phones,Mobile Phones,Fridges,Mobile Phones
+"TF-IDF poprawne, MiniLM błędne, rozszerzenie poprawne",3025,wize ok3 psp3468duo black,Mobile Phones,Mobile Phones,Fridges,Mobile Phones
+"Oba poprzednie poprawne, rozszerzenie błędne",2211,dual core mt6572a w 10.16 cm 4 800 x 480 1gb ddr3 4gb 2mpx/5m,Mobile Phones,Mobile Phones,Mobile Phones,CPUs
+"Oba poprzednie poprawne, rozszerzenie błędne",46621,siemens einbau k lteger t ki41fad30,Fridges,Fridges,Fridges,Fridge Freezers
+Wszystkie trzy błędne,13010,xoro xor400494 htc 1946 black,TVs,Mobile Phones,Mobile Phones,Mobile Phones
+Wszystkie trzy błędne,13058,parrot ar drone 2.0 elite edition quadricopter jungle,TVs,Mobile Phones,Mobile Phones,Mobile Phones
+Wszystkie trzy błędne,13059,parrot ar drone 2.0 elite edition quadricopter jungle,TVs,Mobile Phones,Mobile Phones,Mobile Phones
