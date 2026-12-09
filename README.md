@@ -168,27 +168,16 @@ Licencja wag: Apache 2.0. Limit wejścia: 256 tokenów. Żaden tytuł z train an
 
 ### Plan rozszerzenia (Zadanie 4)
 
-**Uzasadnienie**
-MiniLM uzyskał wyższy macro-F1 niż TF-IDF (0.9695 względem 0.9627). Jednocześnie TF-IDF poprawnie sklasyfikował 40 przykładów, w których MiniLM popełnił błąd. Obie reprezentacje mogą więc dostarczać uzupełniających się informacji o nazwach produktów.
-**Hipoteza**
-Połączenie reprezentacji TF-IDF i embeddingów MiniLM pozwoli uzyskać wyższy macro-F1 niż wykorzystanie samych embeddingów MiniLM.
-**Plan eksperymentu**
-Wykorzystane zostaną cechy TF-IDF (n-gramy słów 1–2, min_df=2) oraz znormalizowane embeddingi modelu `sentence-transformers/all-MiniLM-L6-v2` o 384 wymiarach.
-Obie reprezentacje zostaną połączone w jeden wektor cech. Klasyfikację wykona Logistic Regression (C=1.0, max_iter=1000, random_state=42).
-TF-IDF i Logistic Regression zostaną dopasowane wyłącznie na train. Encoder MiniLM pozostanie zamrożony. Nie będą strojone hiperparametry ani wagi poszczególnych reprezentacji.
-**Kryterium sukcesu**
-Hipoteza zostanie uznana za potwierdzoną, jeśli rozszerzenie osiągnie na validation macro-F1 wyższy niż MiniLM (0.969459). Za bardziej znaczącą poprawę uznana zostanie różnica wynosząca co najmniej 0.0020 macro-F1.
-Dodatkowo porównane zostaną accuracy, weighted-F1 oraz koszt obliczeniowy. Wykorzystany zostanie dotychczasowy podział train i validation. Final test pozostanie nieużywany.
+**Uzasadnienie:** MiniLM uzyskał wyższy macro-F1 niż TF-IDF (0.9695 względem 0.9627). Jednocześnie TF-IDF poprawnie sklasyfikował 40 przykładów, w których MiniLM popełnił błąd. Obie reprezentacje mogą więc dostarczać uzupełniających się informacji o nazwach produktów.  
+**Hipoteza:** Połączenie reprezentacji TF-IDF i embeddingów MiniLM pozwoli uzyskać wyższy macro-F1 niż wykorzystanie samych embeddingów MiniLM.  
+**Plan eksperymentu:** Wykorzystane zostaną cechy TF-IDF (n-gramy słów 1–2, min_df=2) oraz znormalizowane embeddingi modelu `sentence-transformers/all-MiniLM-L6-v2` o 384 wymiarach. Obie reprezentacje zostaną połączone w jeden wektor cech. Klasyfikację wykona Logistic Regression (C=1.0, max_iter=1000, random_state=42). TF-IDF i Logistic Regression zostaną dopasowane wyłącznie na train. Encoder MiniLM pozostanie zamrożony. Nie będą strojone hiperparametry ani wagi poszczególnych reprezentacji.  
+**Kryterium sukcesu:** Hipoteza zostanie uznana za potwierdzoną, jeśli rozszerzenie osiągnie na validation macro-F1 wyższy niż MiniLM (0.969459). Za bardziej znaczącą poprawę uznana zostanie różnica wynosząca co najmniej 0.0020 macro-F1. Dodatkowo porównane zostaną accuracy, weighted-F1 oraz koszt obliczeniowy. Wykorzystany zostanie dotychczasowy podział train i validation. Final test pozostanie nieużywany.
 
 ### Wynik rozszerzenia (Zadanie 4)
 
-Połączenie TF-IDF i MiniLM uzyskało macro-F1 = 0.97938, czyli wyższy wynik niż MiniLM (0.96946) i TF-IDF (0.96270).
-Poprawa względem MiniLM wyniosła 0.00992 i przekroczyła wcześniej ustalony próg 0.0020. **Hipoteza została potwierdzona na validation.**
-**Analiza błędów**
-Rozszerzenie popełniło 73 błędy, w porównaniu do 106 błędów MiniLM i 131 błędów TF-IDF. W 43 przypadkach poprawiło predykcję MiniLM, ale w 10 przypadkach było od niego gorsze. Konkretne przykłady opisano w notebooku `04_extension.ipynb`.
-**Koszt i ograniczenia**
-Połączenie reprezentacji zwiększyło zużycie RAM i rozmiar modelu. Koszty są orientacyjne, ponieważ pomiary wykonano w różnych warunkach.
-Wynik nie dowodzi, że poprawa utrzyma się na nowych danych, przy innym podziale lub po ponownym treningu. Final test nie został wykorzystany.
+**Wynik:** Połączenie TF-IDF i MiniLM uzyskało macro-F1 = 0.97938, czyli więcej niż MiniLM (0.96946) i TF-IDF (0.96270). Poprawa względem MiniLM wyniosła 0.00992 i przekroczyła wcześniej ustalony próg 0.0020. Hipoteza została potwierdzona na validation.  
+**Analiza błędów:** Rozszerzenie popełniło 73 błędy, MiniLM 106, a TF-IDF 131. W 43 przypadkach poprawiło predykcję MiniLM, ale w 10 przypadkach było od niego gorsze. Konkretne przykłady opisano w notebooku `04_extension.ipynb`.  
+**Koszt i ograniczenia:** Połączenie reprezentacji zwiększyło zużycie RAM i rozmiar modelu. Pomiary kosztów są orientacyjne ze względu na różne warunki uruchomienia. Wynik nie dowodzi, że poprawa utrzyma się na nowych danych, przy innym podziale lub ponownym treningu. Final test nie został wykorzystany.
 
 
 Wynik na final test, wyłącznie dla finalnego systemu i dopiero po utworzeniu tagu `final-freeze`:
