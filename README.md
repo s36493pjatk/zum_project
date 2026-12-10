@@ -189,7 +189,7 @@ Wynik na final test, wyłącznie dla finalnego systemu i dopiero po utworzeniu t
 ## Finalny system (Zadanie 5)
 
 Na podstawie wyników validation wybrano TF-IDF + MiniLM + Logistic Regression. System uzyskał najwyższy macro-F1 (0.97938) i popełnił najmniej błędów (73 z 3479 przykładów). Wymaga jednak więcej pamięci i miejsca niż wcześniejsze podejścia.
-Dokładna konfiguracja, zapis modelu i wersje danych znajdują się w [`final_system.md`](final_system.md). Wytrenowany TF-IDF i klasyfikator zapisano w `results/final_system/fusion_tfidf_lr.joblib`, a encoder MiniLM jest pobierany ze wskazaną rewizją.
+Dokładna konfiguracja, zapis modelu i wersje danych znajdują się w [`final_system.md`](final_system.md). Wytrenowany TF-IDF i klasyfikator zapisano w `results/final_system/fusion_classifier_tfidf.joblib`, a encoder MiniLM jest pobierany ze wskazaną rewizją.
 Final test zostanie przeprowadzony dopiero po utworzeniu tagu `final-freeze`.
 
 ## Reprodukcja
