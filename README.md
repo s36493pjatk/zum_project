@@ -184,7 +184,8 @@ Wynik na final test, wyłącznie dla finalnego systemu i dopiero po utworzeniu t
 
 | System | Metryka główna | Metryki pomocnicze |
 |---|---|---|
-| [nazwa z `final_system.md`] | | |
+| TF-IDF + MiniLM + Logistic Regression | | |
+
 
 ## Finalny system (Zadanie 5)
 
