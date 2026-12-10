@@ -4,7 +4,7 @@
 
 **System:** TF-IDF + MiniLM + Logistic Regression.  
 **Wynik na validation:** macro-F1 = 0.97938, accuracy = 0.97902, weighted-F1 = 0.97899; 73 błędy na 3479 przykładach.  
-**Uzasadnienie:** Połączenie reprezentacji uzyskało wyższy macro-F1 niż MiniLM + Logistic Regression (0.96946) i TF-IDF + Logistic Regression (0.96270). Zmniejszyło też liczbę błędów odpowiednio ze 106 i 131 do 73. Wymaga jednak więcej pamięci RAM i miejsca na dysku. Pomiary kosztów pochodzą z różnych uruchomień, dlatego są orientacyjne. Wybór oparto wyłącznie na wynikach validation.
+**Uzasadnienie:** Połączenie reprezentacji uzyskało wyższy macro-F1 niż MiniLM + Logistic Regression (0.96946) i TF-IDF + Logistic Regression (0.96270). Zmniejszyło też liczbę błędów odpowiednio ze 106 i 131 do 73. Wymaga jednak więcej pamięci RAM i miejsca na dysku. Pomiary kosztów pochodzą z różnych uruchomień, dlatego są orientacyjne. Ograniczeniem jest brak oceny na ofertach spoza platformy PriceRunner. Nie wiadomo również, czy poprawa utrzyma się dla innych typów nazw produktów. Wybór oparto wyłącznie na wynikach validation.
 
 ## Zapis systemu
 
