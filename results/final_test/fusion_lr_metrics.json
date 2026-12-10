@@ -1,0 +1,94 @@
+{
+  "model": "TF-IDF + MiniLM + Logistic Regression",
+  "split": "final_test",
+  "n_examples": 3494,
+  "saved_model": "results/final_system/fusion_classifier_tfidf.joblib",
+  "model_sha256": "97f42d6ebacc4c93f53688f735e491703816e1c7625a4ebdd01a10dcd00e322b",
+  "minilm_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "minilm_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "metrics": {
+    "macro_f1": 0.9707008039066002,
+    "accuracy": 0.9690898683457355,
+    "weighted_f1": 0.969071343691652
+  },
+  "validation_metrics": {
+    "macro_f1": 0.9793782805895116,
+    "accuracy": 0.9790169588962345,
+    "weighted_f1": 0.9789868561577576
+  },
+  "delta_macro_f1_test_minus_validation": -0.008677476682911411,
+  "per_class": {
+    "CPUs": {
+      "precision": 1.0,
+      "recall": 0.9974093264248705,
+      "f1-score": 0.9987029831387808,
+      "support": 386.0
+    },
+    "Digital Cameras": {
+      "precision": 1.0,
+      "recall": 0.9925650557620818,
+      "f1-score": 0.996268656716418,
+      "support": 269.0
+    },
+    "Dishwashers": {
+      "precision": 0.970108695652174,
+      "recall": 0.9861878453038674,
+      "f1-score": 0.9780821917808219,
+      "support": 362.0
+    },
+    "Freezers": {
+      "precision": 0.9809523809523809,
+      "recall": 0.9321266968325792,
+      "f1-score": 0.9559164733178654,
+      "support": 221.0
+    },
+    "Fridge Freezers": {
+      "precision": 0.9346642468239564,
+      "recall": 0.9363636363636364,
+      "f1-score": 0.935513169845595,
+      "support": 550.0
+    },
+    "Fridges": {
+      "precision": 0.9138888888888889,
+      "recall": 0.9189944134078212,
+      "f1-score": 0.9164345403899722,
+      "support": 358.0
+    },
+    "Microwaves": {
+      "precision": 0.9911504424778761,
+      "recall": 0.9572649572649573,
+      "f1-score": 0.9739130434782609,
+      "support": 234.0
+    },
+    "Mobile Phones": {
+      "precision": 0.9830917874396136,
+      "recall": 0.9975490196078431,
+      "f1-score": 0.9902676399026764,
+      "support": 408.0
+    },
+    "TVs": {
+      "precision": 0.9831932773109243,
+      "recall": 0.9859550561797753,
+      "f1-score": 0.9845722300140253,
+      "support": 356.0
+    },
+    "Washing Machines": {
+      "precision": 0.9691011235955056,
+      "recall": 0.9857142857142858,
+      "f1-score": 0.9773371104815864,
+      "support": 350.0
+    }
+  },
+  "times_seconds": {
+    "saved_model_load": 0.052113624988123775,
+    "encoder_load": 1.2160199159989133,
+    "tfidf_transform": 0.030685209087096155,
+    "minilm_embeddings": 2.660328333033249,
+    "classifier_predict": 0.007074624998494983
+  },
+  "peak_process_ram_mb": 653.09,
+  "ram_note": "Maksymalne zużycie RAM procesu Jupyter od początku sesji, nie niezależny pomiar systemu.",
+  "hardware": "CPU, Darwin arm64",
+  "python": "3.14.2",
+  "sklearn": "1.8.0"
+}

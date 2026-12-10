@@ -1,0 +1,11 @@
+id,title,true_label,predicted_label,result
+741,5.7 quad hd 1440x2880 18 9 564 ppi qualcomm snapdragon 821 2,Mobile Phones,TVs,błąd
+11112,samsung qe82q6fna/qe82q6fna,TVs,Mobile Phones,błąd
+11118,samsung qe82q6fna,TVs,Mobile Phones,błąd
+13261,linksys n300 wlan cable router 4 x 10/100,TVs,Washing Machines,błąd
+13551,targus 15 15.4 inch 38.1 39.1cm rolling laptop backpack black,TVs,Mobile Phones,błąd
+24,apple mnqq2b/a iphone 7 plus 32gb 5.5 12mp sim free smartphone in rose gold,Mobile Phones,Mobile Phones,sukces
+25,apple iphone 7 plus 32 gb rose gold,Mobile Phones,Mobile Phones,sukces
+26,apple iphone 7 plus 32gb rose gold,Mobile Phones,Mobile Phones,sukces
+27,apple iphone 7 plus 32gb silver,Mobile Phones,Mobile Phones,sukces
+28,apple iphone 7 plus silver 32gb 4g unlocked sim free,Mobile Phones,Mobile Phones,sukces
