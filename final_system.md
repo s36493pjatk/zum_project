@@ -9,7 +9,7 @@
 ## Zapis systemu
 
 **Model:** Dwie reprezentacje nazwy produktu połączone przed klasyfikatorem Logistic Regression.  
-**Zapisany klasyfikator i TF-IDF:** `results/final_system/fusion_tfidf_lr.joblib` (2.37 MiB).  
+**Zapisany klasyfikator i TF-IDF:** `results/final_system/fusion_classifier_tfidf.joblib` (2.37 MiB).  
 **SHA256 pliku:** `97f42d6ebacc4c93f53688f735e491703816e1c7625a4ebdd01a10dcd00e322b`.  
 **Encoder:** `sentence-transformers/all-MiniLM-L6-v2`, rewizja `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`. Wagi są pobierane z Hugging Face i nie są przechowywane w repozytorium.  
 **Dane wejściowe:** Kolumna `Product Title`, konwersja wartości na tekst.  
