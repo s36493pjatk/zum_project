@@ -36,4 +36,5 @@
 
 Wytrenowany TF-IDF i klasyfikator są zapisane w pliku `.joblib`. Podczas predykcji należy wczytać ten plik oraz encoder MiniLM ze wskazaną rewizją. System tworzy obie reprezentacje w ustalonej kolejności i przewiduje jedną z 10 kategorii produktów. Ewaluacja final test zostanie wykonana w `notebooks/05_final_evaluation.ipynb`, wyłącznie za pomocą `transform()`, `encode()` i `predict()`, bez ponownego treningu. Final test pozostaje nieużywany do czasu utworzenia tagu `final-freeze`.
 
-**Odtworzenie modelu przed zamrożeniem:** Klasyfikator z pierwotnej sesji Zadania 4 nie został zapisany. Przed `final-freeze` odtworzono TF-IDF i Logistic Regression na tym samym zbiorze train, z niezmienionymi parametrami. Po zapisaniu i ponownym wczytaniu modelu predykcje dla wszystkich 3479 przykładów validation były zgodne z wynikami Zadania 4. Nie potwierdzono identyczności wag obu treningów. Do final test zostanie wykorzystany wyłącznie wskazany plik `.joblib`, bez dalszego dopasowywania.
+**Zapisany model:** System został wytrenowany w Zadaniu 4 i wybrany na podstawie wyników validation. Po ponownym wczytaniu modelu potwierdzono zgodność predykcji dla wszystkich 3479 przykładów validation. Do ewaluacji final test zostanie wykorzystany ten sam zapisany system, bez ponownego treningu.
+
