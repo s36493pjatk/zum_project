@@ -212,11 +212,19 @@ Zadanie 3: Notebook `notebooks/03_pretrained.ipynb` wykorzystuje zamrożony mode
 
 Zadanie 4: Notebook `notebooks/04_extension.ipynb` łączy reprezentacje TF-IDF i MiniLM oraz trenuje Logistic Regression. Korzysta z tych samych splitów i zapisanych wyników poprzednich eksperymentów. Wymaga lokalnego archiwum danych UCI. Wyniki zapisuje w `results/validation/`. Final test nie jest używany.
 
+Zadanie 5: Notebook `notebooks/05_final_evaluation.ipynb` wczytuje zamrożony system z `results/final_system/fusion_classifier_tfidf.joblib` oraz encoder MiniLM ze wskazaną rewizją. Wykorzystuje plik `splits/test_ids.csv` i lokalne dane UCI. Nie wykonuje ponownego treningu. Jednorazowa ewaluacja została przeprowadzona po utworzeniu tagu `final-freeze`. Zapisane predykcje, metryki, macierz pomyłek i przykłady znajdują się w `results/final_test/`.
+
+
 ## Ograniczenia
 
 Zbiór zawiera wyłącznie 10 kategorii produktów z platformy PriceRunner. Tytuły zostały wcześniej przetworzone przez autorów zbioru (m.in. zamiana liter na małe i usunięcie części interpunkcji).
 
 Dwa identyczne tytuły mają różne etykiety kategorii. W danych występują też bardzo podobne nazwy produktów, dlatego pomimo podziału grupowego nie można całkowicie wykluczyć podobieństwa między zbiorami.
+
+Model był oceniany na danych pochodzących z jednej platformy i obejmujących tylko 10 kategorii produktów. Nie wiadomo, jak zachowa się dla ofert z innych sklepów, nowych kategorii lub nazw o innej strukturze. Część pomyłek może wynikać z niejednoznacznych nazw albo błędnych etykiet.
+
+Błędna klasyfikacja może prowadzić do nieprawidłowego przypisywania produktów do kategorii i utrudniać ich wyszukiwanie. Przy praktycznym zastosowaniu warto przewidzieć możliwość ręcznej weryfikacji niejednoznacznych ofert. Wyniki nie potwierdzają skuteczności systemu poza badanym zbiorem danych.
+
 
 ## Dziennik zmian
 
@@ -226,6 +234,7 @@ Dwa identyczne tytuły mają różne etykiety kategorii. W danych występują te
 | 2026-11-12 | 2 | Uruchomiono DummyClassifier i TF-IDF + Logistic Regression, zapisano metryki na validation oraz przeanalizowano błędy. |
 | 2026-11-12 | 3 | Porównano MiniLM + Logistic Regression z baseline TF-IDF, zapisano wyniki i przeanalizowano różnice w predykcjach. |
 | 2026-12-09 | 4 | Połączono TF-IDF i embeddingi MiniLM, porównano trzy podejścia na validation oraz przeanalizowano błędy i koszt obliczeniowy. |
+| 2026-12-10 | 5 | Wybrano i zamrożono finalny system, wykonano jednorazową ewaluację na final test oraz przeanalizowano wyniki, błędy i ograniczenia. |
 
 
 ## Licencja projektu
