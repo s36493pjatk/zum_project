@@ -184,7 +184,7 @@ Wynik na final test, wyłącznie dla finalnego systemu i dopiero po utworzeniu t
 
 | System | Metryka główna | Metryki pomocnicze |
 |---|---|---|
-| TF-IDF + MiniLM + Logistic Regression | | |
+| TF-IDF + MiniLM + Logistic Regression | macro-F1: 0.97070 | accuracy: 0.96909; weighted-F1: 0.96907 |
 
 
 ## Finalny system (Zadanie 5)
